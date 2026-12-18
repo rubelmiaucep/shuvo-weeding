@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nadia &amp; Tanvir — Wedding Reception Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose: #eb4b60;
+      --crimson: #c7263b;
+      --maroon: #5c111d;
+      --gold: #a1831a;
+      --bg-cream: #FFF9F9;
+      --bg-blush: #FCEEEF;
+      --charcoal: #231719;
+      --muted: #6E5659;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #160C0E;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #160C0E;
+      color: var(--charcoal);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .mobile-shell {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background-color: var(--bg-cream);
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Envelope Preloader */
+    #envelope-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .envelope-flap-top,
+    .envelope-flap-bottom {
+      height: 50%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-flap-top {
+      background: linear-gradient(165deg, #FFF5F6 0%, #F9E2E5 100%);
+      border-bottom: 1.5px solid rgba(161, 131, 26, 0.45);
+      justify-content: flex-end;
+      padding-bottom: 56px;
+    }
+
+    .envelope-flap-bottom {
+      background: linear-gradient(15deg, #F9E2E5 0%, #FFF9F9 100%);
+      border-top: 1.5px solid rgba(161, 131, 26, 0.45);
+      justify-content: flex-start;
+      padding-top: 56px;
+    }
+
+    #envelope-overlay.opened .envelope-flap-top { transform: translateY(-105%); }
+    #envelope-overlay.opened .envelope-flap-bottom { transform: translateY(105%); }
+    #envelope-overlay.opened #wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+      pointer-events: none;
+    }
+
+    #wax-seal-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 96px;
+      height: 96px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #eb4b60, #c7263b 65%, #5c111d 100%);
+      box-shadow: 0 12px 28px rgba(92, 17, 29, 0.45);
+      border: 2.5px solid #a1831a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 105;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up, .reveal-scale {
+      opacity: 0;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up { transform: translateY(24px); }
+    .reveal-scale { transform: scale(0.95); }
+    .reveal-up.visible, .reveal-scale.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(161, 131, 26, 0.25);
+    }
+
+    .paper-texture {
+      background-image: radial-gradient(rgba(161, 131, 26, 0.09) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 15px;
+      border-radius: 50% 0 50% 0;
+      pointer-events: none;
+      z-index: 120;
+      animation: fallPetal 3.2s ease-in forwards;
+    }
+
+    @keyframes fallPetal {
+      0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(100dvh) rotate(540deg) scale(0.6); opacity: 0; }
+    }
+
+    #rsvp-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 12, 14, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #rsvp-backdrop.active { opacity: 1; pointer-events: auto; }
+
+    #rsvp-sheet {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translate(-50%, 102%);
+      width: 100%;
+      max-width: 430px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg-cream);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      border-top: 2px solid rgba(161, 131, 26, 0.35);
+      z-index: 90;
+      padding: 24px 24px 36px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #rsvp-sheet.active { transform: translate(-50%, 0%); }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell paper-texture" id="app-shell">
+
+    <!-- ENVELOPE PRELOADER -->
+    <div id="envelope-overlay">
+      <div class="envelope-flap-top">
+        <span class="text-[11px] uppercase tracking-[0.28em] text-[#a1831a] font-semibold mb-2">Reception Invitation</span>
+        <h2 class="font-serif-luxury text-3xl italic text-[#5c111d]">Nadia &amp; Tanvir</h2>
+      </div>
+      <button id="wax-seal-btn" aria-label="Open Invitation">
+        <div class="w-[78px] h-[78px] rounded-full border border-[#a1831a]/80 flex flex-col items-center justify-center text-[#FFF9F9]">
+          <span class="font-serif-luxury text-xl tracking-widest font-semibold">N&amp;T</span>
+          <span class="text-[8px] uppercase tracking-[0.2em] mt-0.5 text-[#F6E39C]">Open</span>
+        </div>
+      </button>
+      <div class="envelope-flap-bottom">
+        <p class="text-xs tracking-[0.22em] uppercase text-[#6E5659]">Tap the wax seal</p>
+      </div>
+    </div>
+
+    <!-- AMBIENT AUDIO TOGGLE -->
+    <button id="music-toggle" class="fixed top-4 right-4 sm:right-[calc(50%-198px)] z-50 w-10 h-10 rounded-full glass-card flex items-center justify-center shadow-md active:scale-90 transition-transform" aria-label="Toggle Music">
+      <svg id="icon-sound-on" class="w-4 h-4 text-[#c7263b] hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+      </svg>
+      <svg id="icon-sound-off" class="w-4 h-4 text-[#6E5659]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+      </svg>
+    </button>
+
+    <!-- HERO WITH FACELESS COUPLE PHOTO -->
+    <section class="relative h-[100dvh] w-full overflow-hidden flex flex-col justify-between p-6 text-white">
+      <div id="hero-bg" class="absolute inset-0 bg-cover bg-center scale-105"
+           style="background-image: url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=85');"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-[#5c111d]/65 via-[#c7263b]/25 to-[#160C0E]/95"></div>
+
+      <div class="relative z-10 text-center pt-6">
+        <p class="text-[11px] uppercase tracking-[0.32em] text-[#F6E39C]">Walima &amp; Reception</p>
+      </div>
+
+      <div class="relative z-10 text-center pb-14">
+        <p class="font-serif-luxury italic text-xl text-white/95 mb-1">Together with their families</p>
+        <h1 class="font-serif-luxury text-5xl sm:text-6xl font-normal leading-[1.05] mb-3">
+          Nadia <span class="italic font-light text-[#F6E39C]">&amp;</span> Tanvir
+        </h1>
+        <div class="w-14 h-[1.5px] bg-gradient-to-r from-[#eb4b60] via-[#d4b856] to-[#eb4b60] mx-auto my-4"></div>
+        <p class="text-xs uppercase tracking-[0.26em] text-white/95">Saturday • January 9, 2027</p>
+        <div class="mt-8 flex flex-col items-center animate-bounce opacity-90">
+          <span class="text-[9px] uppercase tracking-[0.25em] text-[#F6E39C] mb-1">Scroll</span>
+          <svg class="w-4 h-4 text-[#eb4b60]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILIES & COUNTDOWN -->
+    <section class="px-6 py-14 text-center">
+      <div class="reveal-up space-y-4 mb-10">
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-[10px] uppercase tracking-[0.24em] text-[#a1831a] font-semibold">Bride</p>
+          <h2 class="font-serif-luxury text-2xl text-[#5c111d] font-semibold">NADIA ISLAM</h2>
+          <p class="text-xs text-[#6E5659] mt-0.5">Daughter of MD HANNAN (JUMMAN) &amp; SHANAZ BEGUM</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-[10px] uppercase tracking-[0.24em] text-[#a1831a] font-semibold">Groom</p>
+          <h2 class="font-serif-luxury text-2xl text-[#5c111d] font-semibold">MD TANVIR HOSSAIN</h2>
+          <p class="text-xs text-[#6E5659] mt-0.5">Son of MD ANOWAR HOSSAIN &amp; AMENA BEGUM</p>
+        </div>
+      </div>
+
+      <div class="reveal-scale grid grid-cols-4 gap-2.5">
+        <div class="glass-card rounded-2xl py-3.5 px-2">
+          <div id="cd-days" class="font-serif-luxury text-2xl font-semibold text-[#5c111d]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#6E5659]">Days</div>
+        </div>
+        <div class="glass-card rounded-2xl py-3.5 px-2">
+          <div id="cd-hours" class="font-serif-luxury text-2xl font-semibold text-[#c7263b]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#6E5659]">Hours</div>
+        </div>
+        <div class="glass-card rounded-2xl py-3.5 px-2">
+          <div id="cd-mins" class="font-serif-luxury text-2xl font-semibold text-[#eb4b60]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#6E5659]">Mins</div>
+        </div>
+        <div class="glass-card rounded-2xl py-3.5 px-2">
+          <div id="cd-secs" class="font-serif-luxury text-2xl font-semibold text-[#a1831a]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#6E5659]">Secs</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENING TIMELINE -->
+    <section class="px-6 py-12 bg-[#FCEEEF]/80 border-y border-[#a1831a]/25" id="timeline-section">
+      <div class="text-center mb-8 reveal-up">
+        <span class="text-[10px] uppercase tracking-[0.28em] text-[#a1831a] font-semibold">Order of Events</span>
+        <h2 class="font-serif-luxury text-3xl text-[#231719] mt-1">Evening Itinerary</h2>
+      </div>
+      <div class="relative pl-8 space-y-7">
+        <div class="absolute left-[11px] top-2 bottom-2 w-[2px] bg-[#eb4b60]/20"></div>
+        <div id="timeline-fill" class="absolute left-[11px] top-2 w-[2px] bg-gradient-to-b from-[#eb4b60] via-[#5c111d] to-[#a1831a]" style="height: 0%;"></div>
+
+        <div class="relative reveal-up">
+          <div class="absolute -left-[27px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#FFF9F9] border-2 border-[#eb4b60]"></div>
+          <span class="text-xs font-semibold text-[#c7263b]">6:30 PM</span>
+          <h3 class="font-serif-luxury text-xl font-semibold text-[#231719]">Welcome &amp; Mocktails</h3>
+        </div>
+        <div class="relative reveal-up">
+          <div class="absolute -left-[27px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#FFF9F9] border-2 border-[#5c111d]"></div>
+          <span class="text-xs font-semibold text-[#5c111d]">7:30 PM</span>
+          <h3 class="font-serif-luxury text-xl font-semibold text-[#231719]">Stage Entrance &amp; Blessings</h3>
+        </div>
+        <div class="relative reveal-up">
+          <div class="absolute -left-[27px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#FFF9F9] border-2 border-[#a1831a]"></div>
+          <span class="text-xs font-semibold text-[#a1831a]">8:30 PM</span>
+          <h3 class="font-serif-luxury text-xl font-semibold text-[#231719]">Reception Banquet</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- VENUE & PALETTE -->
+    <section class="px-6 py-12 space-y-6">
+      <div class="glass-card rounded-3xl p-5 text-center reveal-up">
+        <span class="text-[10px] uppercase tracking-[0.28em] text-[#a1831a] font-semibold">Venue</span>
+        <h2 class="font-serif-luxury text-2xl text-[#231719] mt-1 mb-3">Reception Location</h2>
+        <a href="https://maps.app.goo.gl/yoz4y4nhkUSj8YiZ6" target="_blank" rel="noopener"
+           class="inline-block px-5 py-2.5 rounded-full bg-gradient-to-r from-[#5c111d] to-[#c7263b] text-white text-xs font-medium tracking-wide shadow-sm active:scale-95 transition-transform">
+          Open Google Maps
+        </a>
+      </div>
+
+      <div class="glass-card rounded-2xl overflow-hidden reveal-up">
+        <button onclick="toggleAccordion('acc-notes')" class="w-full px-4 py-3.5 text-left flex items-center justify-between text-xs font-semibold text-[#231719]">
+          <span>Arrival &amp; Parking Notes</span>
+          <span id="acc-notes-icon" class="text-[#c7263b] text-base">+</span>
+        </button>
+        <div id="acc-notes" class="accordion-content px-4">
+          <p class="text-xs text-[#6E5659] pb-4 leading-relaxed">
+            Please arrive by 6:30 PM on January 9, 2027. On-site assistance will be available at the venue entrance.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center reveal-up">
+        <div class="flex justify-center gap-3.5">
+          <button onclick="selectSwatch('Deep Maroon', 'Velvet sherwanis, sarees, and evening accents.')" class="w-10 h-10 rounded-full bg-[#5c111d] border-2 border-white shadow"></button>
+          <button onclick="selectSwatch('Rose Crimson', 'Festive drapes, floral pins, and ties.')" class="w-10 h-10 rounded-full bg-[#c7263b] border-2 border-white shadow"></button>
+          <button onclick="selectSwatch('Antique Gold', 'Jamdani shimmer, cuffs, and gold jewelry.')" class="w-10 h-10 rounded-full bg-[#a1831a] border-2 border-white shadow"></button>
+          <button onclick="selectSwatch('Blush Pink', 'Soft pastel shawls and light pink ensembles.')" class="w-10 h-10 rounded-full bg-[#F6C1C8] border-2 border-white shadow"></button>
+        </div>
+        <div class="mt-3 glass-card rounded-2xl p-3">
+          <p id="swatch-title" class="text-xs font-semibold text-[#5c111d]">Deep Maroon</p>
+          <p id="swatch-desc" class="text-[11px] text-[#6E5659]">Velvet sherwanis, sarees, and evening accents.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="px-6 pt-6 pb-28 text-center">
+      <p class="font-serif-luxury italic text-2xl text-[#231719]">With love &amp; prayers</p>
+      <p class="text-[10px] uppercase tracking-[0.25em] text-[#a1831a] font-semibold mt-1">Nadia &amp; Tanvir • Jan 9, 2027</p>
+    </footer>
+
+    <!-- STICKY RSVP PILL -->
+    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-6 z-40 pointer-events-none">
+      <button onclick="openRSVP()"
+              class="pointer-events-auto w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#5c111d] to-[#eb4b60] text-white shadow-xl border border-[#a1831a]/60 flex items-center justify-between active:scale-[0.98] transition-transform">
+        <span class="text-xs uppercase tracking-[0.2em] font-medium">Confirm Attendance</span>
+        <span class="px-3.5 py-1 rounded-full bg-[#a1831a] text-white text-[11px] font-semibold">RSVP Now</span>
+      </button>
+    </div>
+
+    <!-- RSVP SHEET -->
+    <div id="rsvp-backdrop" onclick="closeRSVP()"></div>
+    <div id="rsvp-sheet">
+      <div class="w-10 h-1 bg-[#E5C8CC] rounded-full mx-auto mb-5"></div>
+      <div id="rsvp-form-view">
+        <h3 class="font-serif-luxury text-3xl text-center text-[#231719] mb-4">Reception RSVP</h3>
+        <form id="rsvp-form" onsubmit="handleRSVPSubmit(event)" class="space-y-3.5">
+          <input type="text" id="guest-name" required placeholder="Your Full Name"
+                 class="w-full px-4 py-3 rounded-xl bg-white border border-[#a1831a]/35 text-sm focus:outline-none focus:border-[#eb4b60]" />
+          <select id="guest-count" class="w-full px-4 py-3 rounded-xl bg-white border border-[#a1831a]/35 text-sm">
+            <option value="1 Guest">1 Guest</option>
+            <option value="2 Guests" selected>2 Guests</option>
+            <option value="3 Guests">3 Guests</option>
+            <option value="4 Guests">4 Guests</option>
+          </select>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#5c111d] to-[#c7263b] text-white text-xs uppercase tracking-[0.2em] font-semibold">
+            Confirm RSVP
+          </button>
+        </form>
+      </div>
+      <div id="rsvp-success-view" class="hidden text-center py-3">
+        <h3 class="font-serif-luxury text-3xl text-[#5c111d]">Pass Ready</h3>
+        <p id="pass-name" class="text-sm font-semibold text-[#231719] mt-2"></p>
+        <p id="pass-badge" class="text-xs text-[#6E5659] mt-0.5"></p>
+        <p class="text-[11px] text-[#a1831a] mt-2">Jan 9, 2027 • 6:30 PM</p>
+        <button onclick="closeRSVP()" class="mt-5 w-full py-3 rounded-full bg-[#231719] text-white text-xs uppercase tracking-widest">Done</button>
+      </div>
+    </div>
+
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#5c111d] text-white text-xs shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">Saved</div>
+  </div>
+
+  <script>
+    const envelopeOverlay = document.getElementById('envelope-overlay');
+    const waxSealBtn = document.getElementById('wax-seal-btn');
+    const musicToggle = document.getElementById('music-toggle');
+    const iconSoundOn = document.getElementById('icon-sound-on');
+    const iconSoundOff = document.getElementById('icon-sound-off');
+
+    let audioCtx = null, isPlaying = false, chimeInterval = null;
+
+    function playSoftChord() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      [261.63, 329.63, 392.00, 493.88, 587.33].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.28);
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + idx * 0.28);
+        gain.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + idx * 0.28 + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.28 + 2.6);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + idx * 0.28);
+        osc.stop(audioCtx.currentTime + idx * 0.28 + 2.8);
+      });
+    }
+
+    function startAmbientMusic() {
+      if (isPlaying) return;
+      isPlaying = true;
+      iconSoundOn.classList.remove('hidden');
+      iconSoundOff.classList.add('hidden');
+      playSoftChord();
+      chimeInterval = setInterval(playSoftChord, 4800);
+    }
+
+    function stopAmbientMusic() {
+      isPlaying = false;
+      iconSoundOn.classList.add('hidden');
+      iconSoundOff.classList.remove('hidden');
+      clearInterval(chimeInterval);
+    }
+
+    musicToggle.addEventListener('click', () => (isPlaying ? stopAmbientMusic() : startAmbientMusic()));
+
+    waxSealBtn.addEventListener('click', () => {
+      envelopeOverlay.classList.add('opened');
+      startAmbientMusic();
+      launchPetals(28);
+      setTimeout(() => { envelopeOverlay.style.display = 'none'; }, 1200);
+    });
+
+    function launchPetals(count = 24) {
+      const colors = ['#5c111d', '#eb4b60', '#c7263b', '#a1831a', '#f6c1c8'];
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'confetti-piece';
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        petal.style.animationDuration = (2.6 + Math.random() * 2.0) + 's';
+        petal.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 5000);
+      }
+    }
+
+    const heroBg = document.getElementById('hero-bg');
+    const timelineSection = document.getElementById('timeline-section');
+    const timelineFill = document.getElementById('timeline-fill');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (heroBg && y < window.innerHeight) {
+        heroBg.style.transform = `scale(1.05) translateY(${y * 0.16}px)`;
+      }
+      if (timelineSection && timelineFill) {
+        const rect = timelineSection.getBoundingClientRect();
+        const p = Math.min(Math.max((window.innerHeight - rect.top) / (rect.height + window.innerHeight * 0.2), 0), 1);
+        timelineFill.style.height = `${p * 100}%`;
+      }
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal-up, .reveal-scale').forEach(el => observer.observe(el));
+
+    const targetDate = new Date('2027-01-09T18:30:00+06:00').getTime();
+    function tickCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      const icon = document.getElementById(id + '-icon');
+      const open = el.style.maxHeight && el.style.maxHeight !== '0px';
+      el.style.maxHeight = open ? '0px' : el.scrollHeight + 'px';
+      icon.textContent = open ? '+' : '−';
+    }
+
+    function selectSwatch(title, desc) {
+      document.getElementById('swatch-title').textContent = title;
+      document.getElementById('swatch-desc').textContent = desc;
+    }
+
+    const rsvpBackdrop = document.getElementById('rsvp-backdrop');
+    const rsvpSheet = document.getElementById('rsvp-sheet');
+    const rsvpFormView = document.getElementById('rsvp-form-view');
+    const rsvpSuccessView = document.getElementById('rsvp-success-view');
+
+    function openRSVP() {
+      rsvpBackdrop.classList.add('active');
+      rsvpSheet.classList.add('active');
+    }
+
+    function closeRSVP() {
+      rsvpBackdrop.classList.remove('active');
+      rsvpSheet.classList.remove('active');
+    }
+
+    function handleRSVPSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const count = document.getElementById('guest-count').value;
+      document.getElementById('pass-name').textContent = name;
+      document.getElementById('pass-badge').textContent = count;
+      rsvpFormView.classList.add('hidden');
+      rsvpSuccessView.classList.remove('hidden');
+      launchPetals(16);
+    }
+  </script>
+</body>
+</html>
